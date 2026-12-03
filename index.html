@@ -132,12 +132,14 @@
 
   footer{background:var(--wine2);color:#E7CFC9;text-align:center;font-size:13px;padding:30px 18px 100px}
 
-  /* barra fixa no celular */
-  .sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px;display:none;align-items:center;gap:12px;z-index:20;transform:translateY(100%);transition:transform .25s}
+  /* barra fixa de compra (celular e computador) */
+  .sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -10px 30px -20px rgba(70,20,20,.4);padding:10px 14px;display:flex;justify-content:center;align-items:center;gap:16px;z-index:20;transform:translateY(110%);transition:transform .25s}
   .sticky.show{transform:none}
   .sticky .p{font-size:13px;color:var(--ink2);line-height:1.2}
   .sticky .p b{display:block;font-size:20px;color:var(--wine2);font-family:"Playfair Display",serif}
-  .sticky .btn{flex:1;padding:14px 16px;font-size:16px;flex-direction:row}
+  .sticky .t{display:none;font-weight:600;color:var(--wine2)}
+  .sticky .btn{padding:14px 34px;font-size:16px;flex-direction:row}
+  @media (min-width:821px){ .sticky .t{display:block} footer{padding-bottom:110px} }
 
   @media (max-width:820px){
     section{padding:50px 0}
@@ -146,7 +148,7 @@
     .pain-grid,.steps{grid-template-columns:1fr}
     .col-grid{grid-template-columns:1fr 1fr}
     .guar{flex-direction:column;text-align:center}
-    .sticky{display:flex}
+    .sticky .btn{flex:1;padding:14px 16px}
   }
   @media (max-width:480px){ .col-grid{grid-template-columns:1fr} }
 </style>
@@ -323,6 +325,7 @@
 </footer>
 
 <div class="sticky" id="sticky">
+  <div class="t">66 moldes + 11 para imprimir + guia</div>
   <div class="p">Pagamento único<b>R$ <span class="js-price"></span></b></div>
   <a class="btn js-buy" href="#oferta">Comprar agora</a>
 </div>
@@ -345,18 +348,15 @@ if (CONFIG.checkoutUrl) {
 }
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// barra fixa no celular
-const sticky = document.getElementById('sticky'), hero = document.querySelector('.hero'), offer = document.getElementById('oferta');
-const io = new IntersectionObserver(() => {
-  const h = hero.getBoundingClientRect(), o = offer.getBoundingClientRect();
-  const show = h.bottom < 0 && !(o.top < innerHeight && o.bottom > 0);
-  sticky.classList.toggle('show', show);
-}, {threshold:[0,1]});
-io.observe(hero); io.observe(offer);
-addEventListener('scroll', () => {
-  const h = hero.getBoundingClientRect(), o = offer.getBoundingClientRect();
-  sticky.classList.toggle('show', h.bottom < 0 && !(o.top < innerHeight && o.bottom > 0));
-}, {passive:true});
+// barra fixa de compra: aparece depois do primeiro botão e some só quando o cartão da oferta está na tela
+const sticky = document.getElementById('sticky'), heroBtn = document.querySelector('.hero .btn'), offer = document.getElementById('oferta');
+function updSticky(){
+  const b = heroBtn.getBoundingClientRect(), o = offer.querySelector('.ocard').getBoundingClientRect();
+  sticky.classList.toggle('show', b.bottom < 0 && !(o.top < innerHeight && o.bottom > 0));
+}
+addEventListener('scroll', updSticky, {passive:true});
+addEventListener('resize', updSticky);
+updSticky();
 </script>
 </body>
 </html>
