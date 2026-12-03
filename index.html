@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moldes Femininos · Ateliê da Linha</title>
 <meta name="description" content="66 moldes femininos com medidas para traçar no papel, 11 moldes prontos para imprimir e um guia de costura passo a passo. Tamanho 40/M, em PDF.">
+<!-- Meta Pixel: OP 3 MOLDE (BM Alexandra batista) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1382445597299950');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', {content_name: 'Moldes Femininos - Ateliê da Linha', value: 19.90, currency: 'BRL'});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1382445597299950&ev=PageView&noscript=1"/></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -342,7 +354,10 @@ document.getElementById('price').textContent = CONFIG.preco;
 document.querySelectorAll('.js-price').forEach(e => e.textContent = CONFIG.preco);
 document.getElementById('oldPrice').textContent = CONFIG.precoAntes ? 'R$ ' + CONFIG.precoAntes : '';
 if (CONFIG.checkoutUrl) {
-  document.querySelectorAll('.js-buy').forEach(a => a.href = CONFIG.checkoutUrl);
+  document.querySelectorAll('.js-buy').forEach(a => {
+    a.href = CONFIG.checkoutUrl;
+    a.addEventListener('click', () => { if (window.fbq) fbq('track', 'InitiateCheckout', {value: 19.90, currency: 'BRL'}); });
+  });
 } else {
   document.getElementById('buyBtn').addEventListener('click', e => { e.preventDefault(); alert('Falta configurar o checkout (CONFIG.checkoutUrl).'); });
 }
