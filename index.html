@@ -238,7 +238,7 @@
     <span class="eyebrow">Simples assim</span>
     <h2>Em 1 minuto está no seu e-mail</h2>
     <div class="steps">
-      <div class="step"><div class="num">1</div><b>Faça o pagamento</b>Em ambiente seguro, em poucos cliques.</div>
+      <div class="step"><div class="num">1</div><b>Faça o pagamento</b>Pix, cartão ou PicPay, em ambiente seguro.</div>
       <div class="step"><div class="num">2</div><b>Receba o acesso</b>O link para baixar chega no seu e-mail na hora.</div>
       <div class="step"><div class="num">3</div><b>Escolha o modelo e costure</b>Abra a coleção, trace ou imprima o molde e comece.</div>
     </div>
@@ -284,7 +284,7 @@
         <div class="once">Pagamento único · sem mensalidade</div>
       </div>
       <a class="btn btn-wide js-buy" id="buyBtn" href="#">Comprar agora <small>Acesso imediato</small></a>
-      <div class="pay"><span>🔒 Pagamento seguro</span><span>📩 Acesso por e-mail</span></div>
+      <div class="pay"><span>PIX</span><span>Cartão</span><span>PicPay</span><span>🔒 Pagamento seguro</span></div>
     </div>
   </div>
 </section>
@@ -311,7 +311,7 @@
       <details><summary>Qual é o tamanho dos moldes?</summary><p>Todos os modelos estão no tamanho 40 / M.</p></details>
       <details><summary>Preciso saber costurar?</summary><p>Sim, é para quem já costura o básico. Não é um curso de costura do zero, mas o guia explica como traçar, imprimir e cortar os moldes.</p></details>
       <details><summary>Qual a diferença entre traçar e imprimir?</summary><p>Os 66 modelos trazem o desenho com as medidas, para você traçar o molde no papel. Os 11 moldes em tamanho real você imprime em folha comum, junta as partes e já recorta.</p></details>
-      <details><summary>Como recebo o material?</summary><p>Assim que o pagamento é confirmado, chega no seu e-mail o link para baixar. Se não aparecer em alguns minutos, olhe a caixa de spam ou fale com a gente.</p></details>
+      <details><summary>Como recebo o material?</summary><p>Assim que o pagamento é confirmado, chega no seu e-mail o acesso à área de membros, onde estão todas as coleções para ler e baixar em PDF. Se não aparecer em alguns minutos, olhe a caixa de spam ou fale com a gente.</p></details>
       <details><summary>É mensalidade?</summary><p>Não. É um pagamento único e o material fica com você para sempre.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. É só escrever pra gente e devolvemos o seu dinheiro.</p></details>
     </div>
@@ -333,9 +333,9 @@
 <script>
 /* ====== CONFIGURAR AQUI ====== */
 const CONFIG = {
-  preco: "19,90",        // preço de venda (sugestão; confirmar com o Izaac)
+  preco: "19,90",        // preço de venda (igual ao produto na Cakto)
   precoAntes: "",        // preço riscado: só se foi um preço real (deixe "" para não mostrar)
-  checkoutUrl: ""        // link do checkout (o Izaac vai colocar)
+  checkoutUrl: "https://pay.cakto.com.br/eok3bxi_1406902"   // checkout Cakto (Pix padrão, cartão, PicPay etc.)
 };
 
 document.getElementById('price').textContent = CONFIG.preco;
