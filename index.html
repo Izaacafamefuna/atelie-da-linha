@@ -56,6 +56,12 @@ fbq('track', 'ViewContent', {content_name: 'Moldes Femininos - Ateliê da Linha'
   .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
   .hero h1{font-size:clamp(34px,5.8vw,56px);font-weight:800;margin:12px 0 16px}
   .hero h1 em{font-style:italic;color:var(--wine)}
+  .hero-preview{display:none}
+  .hero-price{margin:0 0 12px;font-size:18px;color:var(--wine2);font-weight:600}
+  .hero-price strong{font-size:28px;white-space:nowrap}
+  .purchase-details{max-width:440px;margin:0 0 14px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:14px;color:var(--ink2);line-height:1.5}
+  .purchase-details strong{display:block;color:var(--wine2);margin-bottom:3px}
+  .ocard .purchase-details{max-width:none;text-align:left;background:var(--bg)}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
   .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600}
   .stats{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
@@ -164,7 +170,15 @@ fbq('track', 'ViewContent', {content_name: 'Moldes Femininos - Ateliê da Linha'
   @media (max-width:820px){
     section{padding:50px 0}
     .hero-grid,.who,.guide-grid{grid-template-columns:1fr}
-    .mock{height:300px;max-width:400px;margin:8px auto 0;width:100%}
+    .hero{padding:26px 0 40px}
+    .hero-grid{gap:0}
+    .hero .lead{font-size:16px;line-height:1.5}
+    .hero .chips,.hero .stats,.hero .mock{display:none}
+    .hero-preview{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:354px;margin:18px 0}
+    .hero-preview img{width:100%;height:auto;aspect-ratio:900/635;object-fit:cover;border:3px solid #fff;border-radius:10px;box-shadow:0 10px 22px -14px rgba(70,20,20,.4)}
+    .hero .purchase-details{margin-top:0}
+    .hero-price{font-size:16px}
+    .hero-price strong{font-size:26px}
     .pain-grid,.steps{grid-template-columns:1fr}
     .col-grid{grid-template-columns:1fr 1fr}
     .guar{flex-direction:column;text-align:center}
@@ -183,10 +197,19 @@ fbq('track', 'ViewContent', {content_name: 'Moldes Femininos - Ateliê da Linha'
     <div>
       <span class="eyebrow">Ateliê da Linha · Moldes femininos</span>
       <h1>Tem máquina e tecido, mas <em>falta o molde?</em></h1>
-      <p class="lead">66 modelos de roupa com as medidas para traçar no papel, 11 moldes prontos para imprimir e recortar, e um guia que leva você do desenho à roupa pronta.</p>
+      <p class="lead">66 modelos para traçar no papel, 11 moldes prontos para imprimir e um guia de costura. Seu kit completo em PDF.</p>
       <div class="chips">
         <span class="chip">👗 Vestidos</span><span class="chip">👚 Blusas e camisas</span><span class="chip">🩱 Saias</span><span class="chip">👖 Calças e shorts</span><span class="chip">🧥 Blazers e casacos</span>
       </div>
+      <div class="hero-preview">
+        <img src="img/vestidos.jpg" width="900" height="635" alt="Prévia da capa da coleção de vestidos">
+        <img src="img/blusas.jpg" width="900" height="635" alt="Prévia da capa da coleção de blusas e camisas">
+      </div>
+      <div class="purchase-details">
+        <strong>Tamanho 40/M · Material digital em PDF</strong>
+        66 modelos para traçar + 11 moldes para imprimir.
+      </div>
+      <p class="hero-price">Kit completo por <strong>R$ <span class="js-price">19,90</span></strong></p>
       <a class="btn btn-wide js-buy" href="#oferta">Quero os moldes <small>Pagamento único · acesso para sempre</small></a>
       <p class="safe">🔒 Pagamento seguro · PDF no celular, no computador ou impresso</p>
       <div class="stats">
@@ -316,6 +339,10 @@ fbq('track', 'ViewContent', {content_name: 'Moldes Femininos - Ateliê da Linha'
         <div class="old" id="oldPrice"></div>
         <div class="now"><small>R$</small> <span id="price"></span></div>
         <div class="once">Pagamento único · sem mensalidade</div>
+      </div>
+      <div class="purchase-details">
+        <strong>Tamanho 40/M · Material digital em PDF</strong>
+        66 modelos para traçar + 11 moldes para imprimir.
       </div>
       <a class="btn btn-wide js-buy" id="buyBtn" href="#">Comprar agora <small>Acesso imediato</small></a>
       <div class="pay"><span>PIX</span><span>Cartão</span><span>PicPay</span><span>🔒 Pagamento seguro</span></div>
